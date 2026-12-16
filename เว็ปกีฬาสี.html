@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>กระดานกีฬาสี</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+    }
+    .controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      background: #334155;
+      color: var(--text);
+    }
+    button.active {
+      background: #38bdf8;
+      color: #0f172a;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .match-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 14px;
+      border-left: 5px solid #38bdf8;
+    }
+    .sport {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .teams {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .score {
+      font-size: 20px;
+      font-weight: 800;
+      color: #38bdf8;
+    }
+  </style>
+</head>
+<body>
+  <h1>ตารางการแข่งขันและผลกีฬาสี</h1>
+  <div class="controls" id="filterBar">
+    <button class="active" data-color="ทั้งหมด">ทั้งหมด</button>
+    <button data-color="สีแดง">สีแดง</button>
+    <button data-color="สีน้ำเงิน">สีน้ำเงิน</button>
+    <button data-color="สีเหลือง">สีเหลือง</button>
+    <button data-color="สีเขียว">สีเขียว</button>
+  </div>
+  <div class="grid" id="matchList"></div>
+
+  <script>
+    const matches = [
+      { sport: "ฟุตซอลชาย", teams: ["สีแดง", "สีน้ำเงิน"], score: "3 - 2", status: "จบแล้ว" },
+      { sport: "วอลเลย์บอลหญิง", teams: ["สีเหลือง", "สีเขียว"], score: "1 - 2", status: "กำลังแข่ง" },
+      { sport: "บาสเกตบอล", teams: ["สีแดง", "สีเขียว"], score: "0 - 0", status: "ยังไม่แข่ง" }
+    ];
+
+    const listEl = document.getElementById("matchList");
+    const buttons = document.querySelectorAll("#filterBar button");
+
+    function render(color) {
+      const filtered = color === "ทั้งหมด"
+        ? matches
+        : matches.filter(m => m.teams.includes(color));
+
+      listEl.innerHTML = filtered.map(m => `
+        <div class="match-card">
+          <div class="sport">${m.sport} · ${m.status}</div>
+          <div class="teams">${m.teams[0]} vs ${m.teams[1]}</div>
+          <div class="score">${m.score}</div>
+        </div>
+      `).join("");
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        buttons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        render(btn.dataset.color);
+      });
+    });
+
+    render("ทั้งหมด");
+  </script>
+</body>
+</html>
